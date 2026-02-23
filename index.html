@@ -36,6 +36,10 @@
     <script>
       let turn = 1;
       let randomNum = 0;
+      let total1 = 0;
+      let total2 = 0;
+      let current1 = 0;
+      let current2 = 0;
 
       const newgameBtn = document.querySelector('.btn--new-game');
       const rolldiceBtn = document.querySelector('.btn--roll-dice');
@@ -55,30 +59,27 @@
 
       const dice = document.querySelector('.dice');
 
-      let playerScore1 = 0;
-      let playerScore2 = 0;
-
       const holdScore = () => {
         if (turn === 1) {
-          score1.textContent = Number(score1.textContent) + playerScore1;
-          playerScore1 = 0;
-          currScore1.textContent = playerScore1;
+          score1.textContent = Number(score1.textContent) + current1;
+          current1 = 0;
+          currScore1.textContent = current1;
         } else {
-          score2.textContent = Number(score2.textContent) + playerScore2;
-          playerScore2 = 0;
-          currScore2.textContent = playerScore2;
+          score2.textContent = Number(score2.textContent) + current2;
+          current2 = 0;
+          currScore2.textContent = current2;
         }
-        checkScore();
+        if (checkScore()) return;
         changeTurn();
       };
 
       const deleteScore = () => {
         if (turn === 1) {
-          playerScore1 = 0;
-          currScore1.textContent = playerScore1;
+          current1 = 0;
+          currScore1.textContent = current1;
         } else {
-          playerScore2 = 0;
-          currScore2.textContent = playerScore2;
+          current2 = 0;
+          currScore2.textContent = current2;
         }
         changeTurn();
       };
@@ -88,11 +89,14 @@
           card1.classList.add('winner');
           rolldiceBtn.style.display = 'none';
           holdBtn.style.display = 'none';
+          return true;
         } else if (Number(score2.textContent) >= 100) {
           card2.classList.add('winner');
           rolldiceBtn.style.display = 'none';
           holdBtn.style.display = 'none';
+          return true;
         }
+        return false;
       };
 
       const newGame = () => {
@@ -107,6 +111,11 @@
         rolldiceBtn.style.display = 'block';
         holdBtn.style.display = 'block';
         turn = 1;
+
+        player2Heading.classList.remove('bold');
+        card2.classList.remove('overlay');
+        player1Heading.classList.add('bold');
+        card1.classList.add('overlay');
       };
 
       const changeTurn = () => {
@@ -130,25 +139,17 @@
         dice.src = `dice-${String(randomNum)}.png`;
         dice.style.display = 'block';
 
-        if (turn === 1) {
-          if (randomNum === 1) deleteScore();
-          else {
-            playerScore1 += randomNum;
-            currScore1.textContent = playerScore1;
-          }
+        if (randomNum === 1) deleteScore();
+        else if (turn === 1) {
+          current1 += randomNum;
+          currScore1.textContent = current1;
         } else {
-          if (randomNum === 1) deleteScore();
-          else {
-            playerScore2 += randomNum;
-            currScore2.textContent = playerScore2;
-          }
+          current2 += randomNum;
+          currScore2.textContent = current2;
         }
-
-        console.log('Random Number: ', randomNum);
       });
 
       holdBtn.addEventListener('click', holdScore);
-
       newgameBtn.addEventListener('click', newGame);
     </script>
   </body>
