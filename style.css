@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(to top left, #753682 0%, #bf2e34 100%);
+  height: 100vh;
+  position: relative;
+}
+
+.container {
+  width: 120rem;
+  height: 70rem;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.container-secondary {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.347);
+  padding: 10rem;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.32);
+}
+
+.container-secondary:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.container-secondary:last-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.container-tertiary {
+  background-color: #bd2363d8;
+  border-radius: 15px;
+  padding: 2rem;
+  width: 25rem;
+}
+
+h1 {
+  font-size: 5rem;
+  margin: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 1.6rem;
+  color: white;
+}
+
+.current-score {
+  font-size: 4rem;
+  color: white;
+}
+
+.score {
+  font-size: 10rem;
+  font-weight: 500;
+  margin-bottom: 12rem;
+  color: #bd2363d8;
+}
+
+.dice {
+  display: none;
+  width: 7%;
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.btn {
+  padding: 1.4rem 3.2rem;
+  border: none;
+  border-radius: 30rem;
+  font-size: 2rem;
+  color: #333333bb;
+  position: absolute;
+  transition: all 0.2s;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.105);
+}
+
+.btn:active {
+  transform: translate(-50%, -40%);
+}
+
+.btn--new-game {
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.btn--roll-dice {
+  top: 63%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.btn--hold {
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.overlay {
+  background-color: rgba(248, 248, 248, 0.644) !important;
+}
+
+.winner {
+  background-color: #333;
+}
